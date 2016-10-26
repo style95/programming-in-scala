@@ -3,7 +3,7 @@
 ## 4.1 클래스, 필드, 메소드
 ```scala
 class ChecksumAccummulator {
-  val sum = 0
+  var sum = 0
 }
 
 val acc = new ChecksumAccummulator
@@ -33,7 +33,7 @@ acc = new ChecksumAccummulator
 객체에 필드를 비공개로 만들기 위해서는 private 키워드를 사용
 ```scala
 class ChecksumAccummulator {
-  private val sum = 0
+  private var sum = 0
 }
 ```
 
@@ -41,7 +41,7 @@ class ChecksumAccummulator {
 
 ```scala
 class ChecksumAccummulator {
-  private val sum = 0
+  private var sum = 0
   def add(b: Byte): Unit = {
     sum += b
   }
@@ -137,7 +137,7 @@ object ChecksumAccumulator {
 
 
 - 자바에서는 싱글톤을 자바의 정적 메소드에 담아둔다.
-- 호출 방법은 일반적인 자바 싱긅ㄴ듸
+- 호출 방법은 일반적인 자바 싱글톤 객체와 같음
 - 싱글톤 객체는 1급 계층임
 
 ![싱글톤](assets/ch4-8b15c.png)
@@ -149,7 +149,7 @@ object ChecksumAccumulator {
   - 그 이유는 싱글톤은 new로 인스턴스화 하지 않기 때문
 
 
-- 독립 객체(Standalong object) : 동반 클래스가 없는 싱글톤 객체
+- 독립 객체(Standalone object) : 동반 클래스가 없는 싱글톤 객체
   - 필요한 도구 메소드를 모아두거나, 스칼라 어플리케이션의 진입점으로 만들 때 사용
 
 ## 4.4 스칼라 어플리케이션
