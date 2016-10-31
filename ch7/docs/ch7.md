@@ -105,7 +105,7 @@ while 루프는 var 변수와 마찬가지로 최대한 적게 사용하기를 �
 ```scala
 val filesHere = (new java.io.File(".")).listFiles
   for (file <- filesHere)
-println(file)
+    println(file)
 ```
 
 제너레이터 라고 부르는 file <- filesHere 문법을 이용해 배열을 순회
@@ -128,7 +128,7 @@ for (i <- 1 until 4)  // 최대값은 제외
 ```scala
 val filesHere = (new java.io.File(".")).listFiles
   for (file <- filesHere if file.getName.endsWith(".scala"))
-println(file)
+    println(file)
 
 for (file <- filesHere)
     if (file.getName.endsWith(".scala"))
@@ -175,7 +175,7 @@ def grep(pattern: String) =
       trimmed = line.trim
       if trimmed.matches(pattern)
     } println(file +": "+ trimmed)
-  grep(".*gcd.*")
+grep(".*gcd.*")
 ```
 
 line.trim 결과를 val 변수처럼 선언하고 사용, val 키워드는 사용하지 않음
@@ -233,9 +233,8 @@ throw new IllegalArgumentException
 스칼라에서는 throw가 결과 타입이 있는 표현식 임
 ```
 val half =
-if (n % 2 == 0)
-n/2 else
-      throw new RuntimeException("n must be even")
+if (n % 2 == 0) n/2 
+else throw new RuntimeException("n must be even")
 ```
 
 예외는 Nothing이라는 타입을 가짐
@@ -347,7 +346,7 @@ val firstArg = if (!args.isEmpty) args(0) else ""
 
 ## 7.6 brerak와 continue 문 없이 살기
 
-continue 문은 if로, break무능ㄴ boolean 변수로 대체
+continue 문은 if로, break문은 boolean 변수로 대체
 
 자바 예
 ```java
